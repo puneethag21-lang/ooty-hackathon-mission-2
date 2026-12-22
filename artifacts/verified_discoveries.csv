@@ -1,0 +1,6 @@
+timestamp,cluster_id,action,scientist_label,sightings,avg_novelty,obs_ids
+2026-12-19T19:23:34,0,pending_field_check,candidate_high_freq_insect_01,11,0.594,CASE_8_UNK_AUD|UNK_A_11|UNK_A_12|UNK_A_13|UNK_A_14
+2026-12-22T20:29:03,3,dismissed_noise,,9,0.301,CASE_9_UNK_IMG|UNK_I_01|UNK_I_02|UNK_I_03|UNK_I_04
+2026-12-22T20:29:04,4,dismissed_noise,,8,0.215,UNK_I_09|UNK_I_10|UNK_I_11|UNK_I_12|UNK_I_13
+2026-12-22T20:29:05,4,dismissed_noise,,8,0.215,UNK_I_09|UNK_I_10|UNK_I_11|UNK_I_12|UNK_I_13
+2026-12-22T20:29:06,4,dismissed_noise,,8,0.215,UNK_I_09|UNK_I_10|UNK_I_11|UNK_I_12|UNK_I_13

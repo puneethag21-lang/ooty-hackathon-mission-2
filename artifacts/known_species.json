@@ -1,0 +1,38 @@
+[
+  {
+    "name": "frog",
+    "habitats": [
+      "wetland_stream",
+      "shola_forest",
+      "montane_forest"
+    ],
+    "elev_range": [
+      100,
+      1600
+    ]
+  },
+  {
+    "name": "crow",
+    "habitats": [
+      "urban_edge",
+      "grassland_edge",
+      "montane_forest"
+    ],
+    "elev_range": [
+      0,
+      2000
+    ]
+  },
+  {
+    "name": "rooster",
+    "habitats": [
+      "grassland_edge",
+      "montane_forest",
+      "shola_forest"
+    ],
+    "elev_range": [
+      0,
+      1800
+    ]
+  }
+]

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Canopy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23161b22' stroke='%23262c36' stroke-width='1.5'/%3E%3Cpath d='M6 15.5V12.5M9.5 17V9M13 18V6M16.5 16V10.5' stroke='%2322c55e' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='7' r='1.7' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Simple Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#identify" id="brand-home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#161b22" stroke="#262c36" stroke-width="1.5"/>
+          <path d="M6 15.5V12.5M9.5 17V9M13 18V6M16.5 16V10.5" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="18" cy="7" r="1.7" fill="#f59e0b"/>
+        </svg>
+        <span class="brand-name">Beyond the Canopy</span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary navigation">
+        <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="identify">
+          Identify Wildlife
+        </button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="mystery">
+          Mystery Animals
+          <span class="nav-badge" id="nav-mystery-badge">5</span>
+        </button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="ask">
+          Ask AI
+        </button>
+        <button class="nav-tab nav-tab-subtle" type="button" role="tab" aria-selected="false" data-tab="proof">
+          ML Proof
+        </button>
+      </nav>
+
+      <div class="ai-status" id="ai-status">
+        <span class="ai-dot" id="ai-dot"></span>
+        <span id="ai-status-text">Checking...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: Identify Wildlife -->
+    <section class="tab-panel active" id="tab-identify" role="tabpanel">
+      <div class="hero">
+      <!-- Clean Hero Header -->
+      <div class="hero">
+        <h1>Identify Wildlife &amp; Spot Unknown Species</h1>
+        <p class="hero-sub">Point your camera or listen live with your mic. Our AI filters out wind and rain, identifies known animals, and flags mystery species.</p>
+      </div>
+
+      <!-- Simple 4-Stat Strip -->
+      <div class="stats-grid" aria-label="Summary statistics">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-total">65</div>
+          <div class="stat-label">Recordings Checked</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number text-green" id="stat-known">5</div>
+          <div class="stat-label">Known Animals</div>
+        </div>
+        <button class="stat-card stat-card-click" type="button" id="stat-mystery-btn">
+          <div class="stat-number text-amber" id="stat-mystery">5</div>
+          <div class="stat-label">Mystery Groups Found →</div>
+        </button>
+        <div class="stat-card">
+          <div class="stat-number text-slate" id="stat-noise">15</div>
+          <div class="stat-label">Wind &amp; Rain Ignored</div>
+        </div>
+      </div>
+
+      <!-- Main Live Scanner Action Card -->
+      <div class="card action-card">
+        <div class="sample-bar">
+          <span class="sample-text">Don't have a camera or mic handy?</span>
+          <button class="btn btn-amber" type="button" id="btn-sample-demo">
+            Try Sample Forest Recording
+          </button>
+        </div>
+
+        <!-- Inline Error Banner (never hangs silently) -->
+        <div class="error-banner" id="identify-error" role="alert" hidden>
+          <span id="identify-error-text"></span>
+          <button class="error-dismiss" type="button" id="identify-error-close" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <!-- 2-Tab Live Mode Switcher -->
+        <div class="live-switcher" role="tablist" aria-label="Scanner mode">
+          <button class="live-tab active" type="button" role="tab" aria-selected="true" data-live-mode="camera" id="live-tab-camera">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>Live Camera Scan</span>
+          </button>
+          <button class="live-tab" type="button" role="tab" aria-selected="false" data-live-mode="mic" id="live-tab-mic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            <span>Live Sound Listen</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: Live Camera Scan (Google Lens Style) -->
+        <div class="live-panel active" id="live-panel-camera" role="tabpanel">
+          <div class="viewfinder" id="lens-viewfinder">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <img id="camera-preview" class="viewfinder-preview" alt="Captured snapshot preview" hidden />
+            <canvas id="camera-canvas" hidden></canvas>
+
+            <!-- Corner Scan Brackets -->
+            <span class="bracket bracket-tl" aria-hidden="true"></span>
+            <span class="bracket bracket-tr" aria-hidden="true"></span>
+            <span class="bracket bracket-bl" aria-hidden="true"></span>
+            <span class="bracket bracket-br" aria-hidden="true"></span>
+
+            <!-- Animated Green Scan Line -->
+            <div class="scan-line" id="lens-scan-line" hidden></div>
+
+            <!-- Shutter Flash Overlay -->
+            <div class="scan-flash" id="lens-flash"></div>
+
+            <!-- Idle / Permission Prompt Overlay -->
+            <div class="viewfinder-overlay" id="camera-overlay">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <p id="camera-overlay-text">Open your camera to scan wildlife live</p>
+              <button class="btn btn-primary" type="button" id="btn-start-camera">Start Camera</button>
+            </div>
+          </div>
+
+          <div class="lens-controls">
+            <button class="btn btn-primary btn-shutter" type="button" id="btn-scan-now" disabled>
+              Scan Now
+            </button>
+            <label class="autoscan-toggle">
+              <input type="checkbox" id="chk-auto-scan" />
+              <span>Auto-Scan every 3s</span>
+            </label>
+            <button class="btn btn-subtle btn-sm" type="button" id="btn-stop-camera" hidden>
+              Stop Camera
+            </button>
+            <button class="btn btn-subtle btn-sm" type="button" id="btn-retake-camera" hidden>
+              Back to Live
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: Live Sound Listen (1-Tap Mic) -->
+        <div class="live-panel" id="live-panel-mic" role="tabpanel" hidden>
+          <div class="mic-stage">
+            <button class="mic-circle" type="button" id="btn-mic-listen" aria-label="Start listening">
+              <span class="mic-ring" aria-hidden="true"></span>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+              <span class="mic-btn-label" id="mic-btn-label">Start Listening</span>
+            </button>
+
+            <div class="mic-timer" id="mic-timer">Tap to listen for 5 seconds</div>
+
+            <div class="waveform-wrap">
+              <canvas id="mic-waveform" width="520" height="72"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared Location Row -->
+        <div class="location-row live-location-row">
+          <div class="field">
+            <label for="input-habitat">Location</label>
+            <select id="input-habitat" class="control">
+              <option value="shola_forest" selected>Shola Forest</option>
+              <option value="montane_forest">Montane Forest</option>
+              <option value="grassland_edge">Grassland</option>
+              <option value="wetland_stream">Wetland</option>
+            </select>
+          </div>
+          <div class="field field-elev">
+            <label for="input-elevation">Elevation (m)</label>
+            <input type="number" id="input-elevation" class="control" value="1500" min="0" max="6000" required />
+          </div>
+        </div>
+
+        <!-- Tiny Manual Upload Fallback -->
+        <details class="manual-upload-fallback" id="manual-upload-details">
+          <summary>Upload file manually</summary>
+          <form id="identify-form" class="identify-form">
+            <div class="upload-grid">
+              <label class="upload-box" id="drop-audio" for="file-audio">
+                <input type="file" id="file-audio" name="audio" accept="audio/*" hidden />
+                <span class="upload-title">Upload Sound</span>
+                <span class="upload-hint" id="audio-file-label">.wav or .mp3 recording</span>
+                <button class="upload-clear" type="button" id="clear-audio" hidden>Remove</button>
+              </label>
+
+              <label class="upload-box" id="drop-image" for="file-image">
+                <input type="file" id="file-image" name="image" accept="image/*" hidden />
+                <span class="upload-title">Upload Photo</span>
+                <span class="upload-hint" id="image-file-label">.jpg or .png photo</span>
+                <button class="upload-clear" type="button" id="clear-image" hidden>Remove</button>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-subtle btn-lg" id="btn-identify">
+              Identify Uploaded File
+            </button>
+          </form>
+        </details>
+      </div>
+
+      <!-- Result Card (hidden until analyzed) -->
+      <div class="card result-card" id="result-card" hidden>
+        <div class="result-top">
+          <div class="result-verdict-pill" id="res-pill">Result</div>
+          <span class="result-mode" id="res-mode"></span>
+        </div>
+        <h2 class="result-title" id="res-title"></h2>
+        <p class="result-reason" id="res-reason"></p>
+
+        <div class="anomaly-callout" id="res-anomaly" hidden>
+          <strong>Unusual Location:</strong> This animal isn't normally found in this habitat/elevation.
+        </div>
+
+        <div class="result-media" id="res-media" hidden></div>
+
+        <div class="call-pills" id="res-calls" hidden></div>
+
+        <div class="ai-notes-box" id="res-notes-box" hidden>
+          <div class="notes-heading">AI Summary</div>
+          <div class="formatted-text" id="res-notes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Mystery Animals -->
+    <section class="tab-panel" id="tab-mystery" role="tabpanel" hidden>
+      <div class="section-head">
+        <h1>Mystery Animals Discovered</h1>
+        <p class="section-sub">Repeated unknown recordings that don't match our known species library. Help scientists verify them.</p>
+      </div>
+
+      <div class="mystery-list" id="mystery-list">
+        <div class="empty-card">Loading mystery animal groups...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Ask AI -->
+    <section class="tab-panel" id="tab-ask" role="tabpanel" hidden>
+      <div class="chat-shell">
+        <div class="chat-card card">
+          <div class="chat-header">
+            <div>
+              <h2>Ask Your Wildlife Assistant</h2>
+              <p class="chat-sub">Ask simple questions about recordings, mystery animals, and locations.</p>
+            </div>
+            <button class="btn btn-subtle btn-sm" type="button" id="btn-new-chat">New Chat</button>
+          </div>
+
+          <div class="chat-thread" id="chat-thread">
+            <div class="chat-welcome" id="chat-welcome">
+              <p class="welcome-title">Try asking:</p>
+              <div class="question-chips">
+                <button class="chip" type="button" data-question="Which mystery animal should scientists check first?">
+                  Which mystery animal should scientists check first?
+                </button>
+                <button class="chip" type="button" data-question="How many wind and rain recordings were filtered out?">
+                  How many wind and rain recordings were filtered out?
+                </button>
+                <button class="chip" type="button" data-question="Are there any animals found in an unusual location?">
+                  Are there any animals found in an unusual location?
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-form" id="chat-form">
+            <input type="text" id="chat-input" class="control chat-input" placeholder="Ask a question about the recordings..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary" id="btn-chat-send">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ML Proof (For Technical Judges) -->
+    <section class="tab-panel" id="tab-proof" role="tabpanel" hidden>
+      <div class="section-head proof-head">
+        <div>
+          <h1>Technical Validation &amp; ML Proof</h1>
+          <p class="section-sub">Verified Colab evaluation metrics, discovery embeddings, calibration plots, and complete routing log.</p>
+        </div>
+        <button class="btn btn-subtle btn-sm" type="button" id="btn-recluster">Recluster Unknowns</button>
+      </div>
+
+      <!-- Verified Model Accuracy Strip -->
+      <div class="stats-grid proof-stats">
+        <div class="stat-card">
+          <div class="stat-number mono" id="proof-silhouette">0.945</div>
+          <div class="stat-label">Silhouette Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number mono" id="proof-purity">1.0</div>
+          <div class="stat-label">Cluster Purity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number mono" id="proof-roc">0.9349</div>
+          <div class="stat-label">Noise Gate ROC-AUC</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number mono text-green" id="proof-recall">100%</div>
+          <div class="stat-label">Open-Set Unknown Recall</div>
+        </div>
+      </div>
+
+      <!-- Interactive UMAP Discovery Map -->
+      <div class="card proof-card">
+        <div class="proof-card-head">
+          <div>
+            <h2>Interactive UMAP Discovery Map</h2>
+            <p class="small muted">Audio (CLAP) and Image (BioVITA) unknowns projected separately to avoid cross-modal drift.</p>
+          </div>
+          <div class="seg-control" role="group" aria-label="Modality filter">
+            <button class="seg-btn active" type="button" data-umap-mod="all">All (Split)</button>
+            <button class="seg-btn" type="button" data-umap-mod="audio">Audio</button>
+            <button class="seg-btn" type="button" data-umap-mod="image">Image</button>
+          </div>
+        </div>
+        <div class="umap-legend" id="umap-legend"></div>
+        <div class="umap-canvas-wrap">
+          <canvas id="umap-canvas"></canvas>
+          <div class="umap-tooltip" id="umap-tooltip" hidden></div>
+        </div>
+        <div class="proof-card-foot mono" id="umap-foot">44 unknown embeddings</div>
+      </div>
+
+      <!-- Colab Validation Charts -->
+      <div class="card proof-card">
+        <div class="proof-card-head">
+          <div>
+            <h2>Colab Validation Charts</h2>
+            <p class="small muted">Preserved evaluation artifacts generated during model validation.</p>
+          </div>
+          <div class="seg-control" role="tablist" aria-label="Colab charts">
+            <button class="seg-btn active" type="button" data-chart-tab="umap">UMAP Map</button>
+            <button class="seg-btn" type="button" data-chart-tab="calibration">Calibration Plots</button>
+            <button class="seg-btn" type="button" data-chart-tab="noise">Noise Matrix</button>
+          </div>
+        </div>
+        <div class="chart-stage">
+          <img id="colab-chart-img" src="/static/charts/umap_discovery_map.png" alt="UMAP discovery map from Colab validation" class="zoomable" />
+        </div>
+        <div class="proof-card-foot mono" id="colab-chart-caption"></div>
+      </div>
+
+      <!-- All 65 Recordings Log -->
+      <div class="card proof-card">
+        <div class="proof-card-head">
+          <div>
+            <h2 id="log-heading">All Recordings Log</h2>
+            <p class="small muted">Click any row to inspect its spectrogram, scores, and routing decision.</p>
+          </div>
+          <input type="text" id="log-search" class="control control-sm mono" placeholder="Search ID, species, habitat..." />
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter recordings">
+          <button class="filter-pill active" type="button" data-bucket="all">All <span class="mono" id="fcount-all">0</span></button>
+          <button class="filter-pill" type="button" data-bucket="known">Known <span class="mono" id="fcount-known">0</span></button>
+          <button class="filter-pill" type="button" data-bucket="unknown">Unknown <span class="mono" id="fcount-unknown">0</span></button>
+          <button class="filter-pill" type="button" data-bucket="noise">Noise <span class="mono" id="fcount-noise">0</span></button>
+          <button class="filter-pill" type="button" data-bucket="ambiguous">Ambiguous <span class="mono" id="fcount-ambiguous">0</span></button>
+        </div>
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>obs_id</th>
+                <th>Bucket</th>
+                <th>Species / Closest</th>
+                <th>Sim / Margin</th>
+                <th>Mode</th>
+                <th>Location</th>
+                <th>Cluster</th>
+              </tr>
+            </thead>
+            <tbody id="log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Calibration Settings -->
+      <details class="card config-details">
+        <summary class="config-summary">
+          <span>Calibration Settings</span>
+          <span class="mono small muted" id="config-tag">GET / PUT /api/config</span>
+        </summary>
+        <form id="config-form" class="config-grid">
+          <label class="slider-group">
+            <span class="slider-top"><span>vision_sim</span><strong class="mono" id="lbl-vision-sim"></strong></span>
+            <input type="range" id="cfg-vision-sim" min="0.2" max="0.99" step="0.01" />
+          </label>
+          <label class="slider-group">
+            <span class="slider-top"><span>audio_sim</span><strong class="mono" id="lbl-audio-sim"></strong></span>
+            <input type="range" id="cfg-audio-sim" min="0.2" max="0.99" step="0.01" />
+          </label>
+          <label class="slider-group">
+            <span class="slider-top"><span>noise_prob_th</span><strong class="mono" id="lbl-noise-th"></strong></span>
+            <input type="range" id="cfg-noise-th" min="0.05" max="0.95" step="0.01" />
+          </label>
+          <label class="slider-group">
+            <span class="slider-top"><span>min_cluster_size</span><strong class="mono" id="lbl-min-cs"></strong></span>
+            <input type="range" id="cfg-min-cs" min="2" max="15" step="1" />
+          </label>
+          <div class="config-extra mono small muted" id="config-readonly"></div>
+          <div class="config-btn-row">
+            <button type="submit" class="btn btn-primary btn-sm" id="btn-save-config">Save Thresholds</button>
+            <button type="button" class="btn btn-subtle btn-sm" id="btn-revert-config">Revert</button>
+          </div>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <!-- Recording Inspection Modal (ML Proof tab) -->
+  <div class="modal-backdrop" id="obs-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-obs-id">
+      <div class="modal-head">
+        <div class="modal-title-row">
+          <h3 class="mono" id="modal-obs-id"></h3>
+          <span class="status-badge" id="modal-bucket"></span>
+          <span class="status-badge badge-neutral" id="modal-cluster" hidden></span>
+        </div>
+        <button class="btn btn-subtle btn-sm" type="button" id="modal-close">Close</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-media" class="modal-media"></div>
+        <div class="modal-metrics mono" id="modal-metrics"></div>
+        <div class="modal-reason">
+          <div class="notes-heading">Routing Reason</div>
+          <p id="modal-reason-text"></p>
+        </div>
+        <div id="modal-detections-wrap" hidden>
+          <div class="notes-heading">Frequency-Band Detections</div>
+          <div id="modal-detections" class="call-pills"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="modal-backdrop" id="lightbox" hidden>
+    <button class="btn btn-subtle btn-sm lightbox-close" type="button" id="lightbox-close">Close</button>
+    <img id="lightbox-img" src="" alt="Expanded view" class="lightbox-img" />
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

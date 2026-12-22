@@ -1,0 +1,43 @@
+{
+  "vision_model_id": "hf-hub:risashinoda/BioVITA",
+  "audio_model_id": "laion/clap-htsat-unfused",
+  "sample_rate": 48000,
+  "thresholds": {
+    "vision_sim": 0.79,
+    "vision_margin": 0.08,
+    "audio_sim": 0.81,
+    "audio_margin": 0.12,
+    "margin": 0.08,
+    "noise_prob_th": 0.5,
+    "wind_flatness": 0.12,
+    "band_rms_ratio": 0.22,
+    "min_signal_rms": 0.001
+  },
+  "frequency_bands": [
+    {
+      "name": "Low Band",
+      "f_min": 200,
+      "f_max": 1500,
+      "color": "#38bdf8"
+    },
+    {
+      "name": "Mid Band",
+      "f_min": 1500,
+      "f_max": 4500,
+      "color": "#22c55e"
+    },
+    {
+      "name": "High Band",
+      "f_min": 4500,
+      "f_max": 10000,
+      "color": "#f59e0b"
+    }
+  ],
+  "clustering": {
+    "min_cluster_size": 3,
+    "umap_n_neighbors": 8,
+    "novelty_weight": 0.5,
+    "recurrence_weight": 0.5,
+    "recurrence_cap": 10.0
+  }
+}

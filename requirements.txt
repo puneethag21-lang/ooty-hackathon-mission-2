@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+adaption
+joblib
+librosa
+soundfile
+scipy
+scikit-learn
+umap-learn
+matplotlib
+pillow
+numpy
+torch
+open_clip_torch
+transformers

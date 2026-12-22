@@ -1,0 +1,6 @@
+species_name,taxon_group,habitats,min_elev_m,max_elev_m,typical_call_hz,ecological_notes
+frog,amphibian,wetland_stream;shola_forest;montane_forest,100,1600,400-2200,Malabar gliding frog; nocturnal canopy and shaded stream breeder in Western Ghats
+crow,bird,urban_edge;grassland_edge;montane_forest,0,2000,800-3500,House crow; diurnal generalist rarely deep in undisturbed high-elevation shola
+rooster,bird,grassland_edge;montane_forest;shola_forest,0,1800,600-3200,Red junglefowl; crepuscular forest-edge pheasant with structured harmonic crowing
+sambar_deer,mammal,montane_forest;shola_forest,300,2400,200-1200,Large nocturnal/crepuscular deer; alarm bark in dense Nilgiri shola patches
+blackbird,bird,shola_forest;montane_forest,900,2400,1800-6500,Indian/Nilgiri blackbird; melodic dawn/dusk songbird in montane canopy

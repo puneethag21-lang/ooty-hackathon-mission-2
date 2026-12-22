@@ -1,0 +1,100 @@
+{
+  "sample_rate": 48000,
+  "feature_dim": 36,
+  "feature_names": [
+    "flatness_mean",
+    "flatness_std",
+    "centroid_mean",
+    "centroid_std",
+    "zcr_mean",
+    "zcr_std",
+    "rolloff_mean",
+    "rolloff_std",
+    "rms_mean",
+    "rms_std",
+    "mfcc_1_mean",
+    "mfcc_2_mean",
+    "mfcc_3_mean",
+    "mfcc_4_mean",
+    "mfcc_5_mean",
+    "mfcc_6_mean",
+    "mfcc_7_mean",
+    "mfcc_8_mean",
+    "mfcc_9_mean",
+    "mfcc_10_mean",
+    "mfcc_11_mean",
+    "mfcc_12_mean",
+    "mfcc_13_mean",
+    "mfcc_1_std",
+    "mfcc_2_std",
+    "mfcc_3_std",
+    "mfcc_4_std",
+    "mfcc_5_std",
+    "mfcc_6_std",
+    "mfcc_7_std",
+    "mfcc_8_std",
+    "mfcc_9_std",
+    "mfcc_10_std",
+    "mfcc_11_std",
+    "mfcc_12_std",
+    "mfcc_13_std"
+  ],
+  "prob_threshold": 0.5,
+  "biophony_count": 75,
+  "noise_count": 50,
+  "cv_folds": 5,
+  "baseline_flatness_rule": {
+    "threshold": 0.1,
+    "accuracy": 0.6,
+    "noise_rejection": 0.0,
+    "biophony_passthrough": 1.0
+  },
+  "cv_metrics": {
+    "accuracy": 0.864,
+    "balanced_accuracy": 0.87,
+    "roc_auc": 0.9349,
+    "noise_rejection": 0.9,
+    "biophony_passthrough": 0.84
+  },
+  "confusion_matrix_labels": [
+    "noise",
+    "biophony"
+  ],
+  "confusion_matrix": [
+    [
+      45,
+      5
+    ],
+    [
+      12,
+      63
+    ]
+  ],
+  "top_features": [
+    {
+      "feature": "mfcc_4_mean",
+      "weight": -1.495
+    },
+    {
+      "feature": "zcr_std",
+      "weight": 1.217
+    },
+    {
+      "feature": "rms_std",
+      "weight": 1.184
+    },
+    {
+      "feature": "flatness_std",
+      "weight": -1.085
+    },
+    {
+      "feature": "flatness_mean",
+      "weight": -1.044
+    },
+    {
+      "feature": "mfcc_2_mean",
+      "weight": -1.026
+    }
+  ],
+  "misclassified_count": 17
+}

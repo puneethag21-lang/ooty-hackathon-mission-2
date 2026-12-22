@@ -1,0 +1,50 @@
+{
+  "audio": {
+    "calibrated": true,
+    "known_species": [
+      "crow",
+      "frog",
+      "rooster"
+    ],
+    "known_eval_count": 45,
+    "unknown_eval_count": 30,
+    "baseline_fixed_threshold": {
+      "sim_th": 0.85,
+      "margin_th": 0.05,
+      "known_acc": 0.9778,
+      "unknown_recall": 1.0,
+      "balanced_score": 0.9889,
+      "false_known_count": 0
+    },
+    "sim_th": 0.81,
+    "margin_th": 0.12,
+    "known_acc": 1.0,
+    "unknown_recall": 1.0,
+    "balanced_score": 1.0,
+    "false_known_count": 0
+  },
+  "vision": {
+    "calibrated": true,
+    "known_species": [
+      "crow",
+      "frog",
+      "rooster"
+    ],
+    "known_eval_count": 36,
+    "unknown_eval_count": 16,
+    "baseline_fixed_threshold": {
+      "sim_th": 0.88,
+      "margin_th": 0.05,
+      "known_acc": 0.9167,
+      "unknown_recall": 1.0,
+      "balanced_score": 0.9583,
+      "false_known_count": 0
+    },
+    "sim_th": 0.79,
+    "margin_th": 0.08,
+    "known_acc": 0.9722,
+    "unknown_recall": 1.0,
+    "balanced_score": 0.9861,
+    "false_known_count": 0
+  }
+}
